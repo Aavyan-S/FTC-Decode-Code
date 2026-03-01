@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Auto.BroganLearning;
+package org.firstinspires.ftc.teamcode.KRONOS.Auto.BroganLearning;
 
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.HardwareMap;

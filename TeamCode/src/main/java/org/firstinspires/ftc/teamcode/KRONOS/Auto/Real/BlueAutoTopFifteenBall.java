@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Auto.Real;
+package org.firstinspires.ftc.teamcode.KRONOS.Auto.Real;
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.geometry.BezierLine;
@@ -100,16 +100,18 @@ public class BlueAutoTopFifteenBall extends OpMode {
         switch(pathState) {
             case DRIVE_START_SHOT_1:
                 follower.followPath(driveStartPoseShootPose);
-                pathState = PathState.SHOOT_PRELOAD;
+                setPathState(PathState.SHOOT_PRELOAD);
                 break;
 
             case SHOOT_PRELOAD:
-                pathState = PathState.DRIVE_SHOT_1_INTAKE_1;
+                setPathState(PathState.DRIVE_SHOT_1_INTAKE_1);
                 break;
 
             case DRIVE_SHOT_1_INTAKE_1:
-                follower.followPath(driveShootPoseIntake1StartPose);
-                pathState = PathState.DRIVE_INTAKE_1;
+                if (!follower.isBusy()) {
+                    follower.followPath(driveShootPoseIntake1StartPose);
+                    setPathState(PathState.DRIVE_INTAKE_1);
+                }
                 break;
 
             case DRIVE_INTAKE_1:
@@ -206,6 +208,10 @@ public class BlueAutoTopFifteenBall extends OpMode {
         }
     }
 
+    public void setPathState(PathState newState) {
+        pathState = newState;
+        pathTimer.resetTimer();
+    }
     public void init() {
 
     }
