@@ -11,6 +11,9 @@ public class Outtake {
     private DcMotorEx shooter;
     private Servo hood;
 
+    private int motorDips = 0;
+    private double targetVelocity;
+
     private PIDFCoefficients pdf = new PIDFCoefficients(
             500, // P
             0, // I
@@ -29,14 +32,25 @@ public class Outtake {
     }
 
     public boolean readyShooter(double velocity, double hood_pos) {
+        motorDips = 0;
+        targetVelocity=velocity;
         hood.setPosition(hood_pos);
-        shooter.setVelocity(velocity);
-        return Math.abs(shooter.getVelocity() - velocity) < 25;
+        shooter.setVelocity(targetVelocity);
+        return Math.abs(shooter.getVelocity() - targetVelocity) < 25;
     }
     public void stopShooter() {
         shooter.setPower(0.0);
     }
     public double getVelocity() {
         return shooter.getVelocity();
+    }
+    public int motorDipped() {
+        if (shooter.getVelocity()<targetVelocity) {
+            motorDips=motorDips+1;
+        }
+        return motorDips;
+    }
+    public boolean dippedThrice() {
+        return motorDips == 3;
     }
 }

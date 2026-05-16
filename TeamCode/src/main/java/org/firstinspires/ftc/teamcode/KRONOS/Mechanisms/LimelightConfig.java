@@ -6,10 +6,10 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class LimelightConfig {
 
-    private Limelight3A limelight;
-    private Turret  turret = new Turret();
-    double pValue = 0.015;
-    private final double tolerance = 0.5;
+    public Limelight3A limelight;
+    public Turret turret = new Turret();
+    double pValue = 0.005;
+    public final double tolerance = 12;
 
     public void redInit(HardwareMap hwMap) {
         limelight = hwMap.get(Limelight3A.class, "limelight");
@@ -45,9 +45,9 @@ public class LimelightConfig {
         return result.getTx();
     }
 
-    public boolean alignR() {
+    public boolean alignR(double defaultPower) {
         if (!hasTarget()) {
-            turret.setPower(0.25);
+            turret.setPower(defaultPower);
             return false;
         }
 
@@ -55,7 +55,7 @@ public class LimelightConfig {
 
         double power = tx * pValue;
 
-        power = Math.max(-0.4, Math.min(0.4, power)); // clamp
+        power = Math.max(-defaultPower, Math.min(defaultPower, power)); // clamp
 
         if(Math.abs(tx) <= tolerance){
             turret.Stop();
@@ -65,9 +65,9 @@ public class LimelightConfig {
         return false;
     }
 
-    public boolean alignL() {
+    public boolean alignL(double defaultPower) {
         if (!hasTarget()) {
-            turret.setPower(-0.25);
+            turret.setPower(-defaultPower);
             return false;
         }
 

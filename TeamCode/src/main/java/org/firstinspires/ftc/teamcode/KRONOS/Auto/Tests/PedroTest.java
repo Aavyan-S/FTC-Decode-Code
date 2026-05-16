@@ -19,8 +19,8 @@ public class PedroTest extends OpMode {
     private final Pose 
             startPose = new Pose(20, 123.5, Math.toRadians(144)), 
             shootPose = new Pose(48, 96, Math.toRadians(135)), 
-            intakeStartPose = new Pose(40.5, 96, Math.toRadians(180)),
-            intakeEndPose = new Pose(16, 96, Math.toRadians(180)),
+            intakeStartPose = new Pose(48, 84, Math.toRadians(180)),
+            intakeEndPose = new Pose(16, 84, Math.toRadians(180)),
             leavePose = new Pose(48, 115, Math.toRadians(180));
     private PathChain start_shoot, shoot_intake, intake, intake_shoot, shoot_leave;
 
@@ -36,7 +36,7 @@ public class PedroTest extends OpMode {
                 .build();
         intake = follower.pathBuilder()
                 .addPath(new BezierLine(intakeStartPose, intakeEndPose))
-                .setLinearHeadingInterpolation(intakeStartPose.getHeading(), startPose.getHeading())
+                .setConstantHeadingInterpolation(intakeStartPose.getHeading())
                 .build();
         intake_shoot = follower.pathBuilder()
                 .addPath(new BezierLine(intakeEndPose, shootPose))
@@ -53,39 +53,39 @@ public class PedroTest extends OpMode {
             case 0:
                 if (!follower.isBusy()) {
                     follower.followPath(start_shoot);
+                    setPathState(1);
                 }
-                setPathState(1);
                 break;
             case 1:
                 if (pathTimer.getElapsedTimeSeconds() > 2) {
                     if (!follower.isBusy()) {
                         follower.followPath(shoot_intake);
+                        setPathState(2);
                     }
                 }
-                setPathState(2);
                 break;
             case 2:
                 if (!follower.isBusy()) {
                     follower.followPath(intake);
+                    setPathState(3);
                 }
-                setPathState(3);
                 break;
             case 3:
                 if (!follower.isBusy()) {
                     follower.followPath(intake_shoot);
+                    setPathState(4);
                 }
-                setPathState(4);
                 break;
             case 4:
                 if (pathTimer.getElapsedTimeSeconds() > 2) {
                     if (!follower.isBusy()) {
                         follower.followPath(shoot_leave);
+                        setPathState(-1);
                     }
                 }
-                setPathState(-1);
                 break;
             default:
-                telemetry.addLine("No Path Commanded");
+                telemetry.addData("pathState", pathState);
                 telemetry.update();
         }
 

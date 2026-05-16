@@ -6,7 +6,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 public class Kicks extends LinearOpMode {
     private Servo k1, k2, k3;
-    private static final int DELAY = 250;
+    private static final int DELAY = 450;
 
     public void initialize(HardwareMap hwMap) {
         k1 = hwMap.get(Servo.class, "k1");

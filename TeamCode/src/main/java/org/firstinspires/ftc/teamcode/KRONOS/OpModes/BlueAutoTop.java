@@ -39,7 +39,7 @@ public class BlueAutoTop extends LinearOpMode {
             kicks.kick();
             autoBot.drive(-10, 0.8, 0);
             autoBot.turnTo(40, 0.8, 0);
-            while (!limelight.alignR()) {
+            while (!limelight.alignR(0.25)) {
             }
             autoBot.strafe(35, 0.8, 0);
             shooter.readyShooter(constants.CLOSE_VELOCITY, constants.HOOD_CLOSE);
@@ -47,8 +47,6 @@ public class BlueAutoTop extends LinearOpMode {
             sleep(500);
             autoBot.drive(-30.5, 0.8, 0);
             autoBot.strafe(-30, 0.8, 0);
-            while (!limelight.alignR()) {
-            }
             //autoBot.turnTo(0, 0.8, 0);
             //sleep(1000);
             kicks.kick();

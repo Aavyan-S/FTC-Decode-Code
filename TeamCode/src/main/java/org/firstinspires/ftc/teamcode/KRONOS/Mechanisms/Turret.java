@@ -21,4 +21,7 @@ public class Turret {
         turret.setPower(0.0);
     }
     public void setPower(double power){turret.setPower(power);}
+    public double getPower() {
+        return turret.getPower();
+    }
 }

@@ -1,29 +1,35 @@
 package org.firstinspires.ftc.teamcode.KRONOS.OpModes;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 import org.firstinspires.ftc.teamcode.KRONOS.CONSTANTS;
+import org.firstinspires.ftc.teamcode.KRONOS.Mechanisms.DFAutoAlign;
 import org.firstinspires.ftc.teamcode.KRONOS.Mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.KRONOS.Mechanisms.Kicks;
 import org.firstinspires.ftc.teamcode.KRONOS.Mechanisms.MecanumDrive;
 import org.firstinspires.ftc.teamcode.KRONOS.Mechanisms.Outtake;
-import org.firstinspires.ftc.teamcode.KRONOS.Mechanisms.Turret;
 
-@com.qualcomm.robotcore.eventloop.opmode.TeleOp
+@TeleOp
 public class MainTeleOp extends LinearOpMode {
 
     private MecanumDrive drive = new MecanumDrive();
     private Intake intake = new Intake();
     private Outtake outtake = new Outtake();
     private Kicks kicks = new Kicks();
-    private Turret turret = new Turret();
+    private DFAutoAlign autoAlign = new DFAutoAlign();
     private CONSTANTS constants = new CONSTANTS();
-    private int isBlue = 0;
+    private Pose2D startingPose = new Pose2D(DistanceUnit.INCH, 0, 0, AngleUnit.DEGREES, 0);
+
     public void initialize() {
         drive.initialize(hardwareMap);
         intake.initialize(hardwareMap);
         outtake.initialize(hardwareMap);
         kicks.initialize(hardwareMap);
+        autoAlign.initialize(hardwareMap, startingPose);
     }
 
     public void runOpMode() {
@@ -58,6 +64,7 @@ public class MainTeleOp extends LinearOpMode {
     }
 
     public void driverControls() {
+        autoAlign.autoAlign(true);
         drive.driveFieldRelative(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
 
         if (gamepad1.left_trigger > 0.7) {
@@ -92,6 +99,10 @@ public class MainTeleOp extends LinearOpMode {
         if (gamepad1.y) {
             kicks.kick();
             kicks.reset();
+        }
+
+        if (gamepad1.dpad_down) {
+            autoAlign.reset(startingPose);
         }
 
         kicks.reset();

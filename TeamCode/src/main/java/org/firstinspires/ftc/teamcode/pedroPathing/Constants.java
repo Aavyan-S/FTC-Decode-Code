@@ -22,10 +22,10 @@ public class Constants {
             // Old values as of Feb 20 night: P: 0.1085, I: 0, D: 0.002, F: 0
             .translationalPIDFCoefficients(new PIDFCoefficients(0.0755, 0, 0.0001, 0.015))
             // Old values as of Feb 20 night: P: 0.625, I: 0, D: 0.002, F: 0.05
-            .headingPIDFCoefficients(new PIDFCoefficients(0.17, 0,0.000275, 0.02))
+            .headingPIDFCoefficients(new PIDFCoefficients(0.5, 0,0.000275, 0.02)) // OLD P: 0.17 OOGA BOOGA OOGABOOGA OOGA BOOGA OH OOGABOOGA
             // Old values as of Feb 20 night: P: 0.01, I: 0, D: 0, T: 0.6, F: 0.01
             .drivePIDFCoefficients(new FilteredPIDFCoefficients(0.007, 0, 0.0001, 0.6, 0.1))
-            .centripetalScaling(0.07)
+            .centripetalScaling(0.0005)
             ;
     public static MecanumConstants driveConstants = new MecanumConstants()
             .maxPower(1)
